@@ -3,9 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import Footer from './components/Footer';
-import ProtectedRoute from './components/ProtectedRoute';
-import { useAuth } from './context/AuthContext';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 // Pages
 import Home from './pages/Home';
@@ -16,7 +14,6 @@ import History from './pages/History';
 import Analytics from './pages/Analytics';
 import About from './pages/About';
 import Settings from './pages/Settings';
-import Login from './pages/Login';
 
 import { Toaster } from 'react-hot-toast';
 
@@ -45,6 +42,7 @@ const MainLayout = () => {
         <main className="flex-1 p-4 lg:p-6 min-w-0 overflow-y-auto flex flex-col">
           <PageWrapper>
             <Routes>
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/prediction" element={<Prediction />} />
               <Route path="/reports" element={<Reports />} />
@@ -63,11 +61,6 @@ const MainLayout = () => {
   );
 };
 
-const RootNavigator = () => {
-  const { isAuthenticated } = useAuth();
-  return <Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />;
-};
-
 const App = () => {
   return (
     <>
@@ -83,23 +76,7 @@ const App = () => {
           }
         }} 
       />
-      <Routes>
-        {/* Unauthenticated standalone full-page login screen */}
-        <Route path="/login" element={<Login />} />
-
-        {/* Protected application layout & internal routes */}
-        <Route 
-          path="/*" 
-          element={
-            <ProtectedRoute>
-              <MainLayout />
-            </ProtectedRoute>
-          } 
-        />
-
-        {/* Root redirect */}
-        <Route path="/" element={<RootNavigator />} />
-      </Routes>
+      <MainLayout />
     </>
   );
 };

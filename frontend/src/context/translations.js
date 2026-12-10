@@ -16,7 +16,6 @@ export const translations = {
     analytics: "AI Benchmarks",
     about: "About System",
     settings: "Settings",
-    logout: "Log Out",
 
     // Senior Controls
     textSize: "Text Size",
@@ -78,7 +77,6 @@ export const translations = {
     analytics: "AI அளவீடுகள்",
     about: "எங்களைப் பற்றி",
     settings: "அமைப்புகள்",
-    logout: "வெளியேறு",
 
     // Senior Controls
     textSize: "எழுத்து அளவு",

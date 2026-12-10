@@ -1,28 +1,14 @@
 import React from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   Stethoscope, 
   FileText, 
   History, 
-  Settings, 
-  LogOut
+  Settings
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import toast from 'react-hot-toast';
 
 const Sidebar = () => {
-  const navigate = useNavigate();
-  const { logout } = useAuth();
-
-  const handleLogout = () => {
-    if (window.confirm('Are you sure you want to log out?')) {
-      logout();
-      toast.success('Logged out successfully.');
-      navigate('/login', { replace: true });
-    }
-  };
-
   const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { name: 'Prediction', path: '/prediction', icon: Stethoscope },
@@ -62,14 +48,6 @@ const Sidebar = () => {
       </div>
 
       <div className="pt-4 border-t border-slate-200 dark:border-slate-700 space-y-3 text-xs">
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-900/20 transition-colors font-medium"
-        >
-          <LogOut className="w-4 h-4" />
-          <span>Logout</span>
-        </button>
-
         <div className="px-3 text-[11px] font-semibold text-slate-400">
           B.E. Biomedical Engineering
         </div>

@@ -23,41 +23,11 @@ const api = axios.create({
   timeout: 10000,
 });
 
-// Update baseURL dynamically and attach JWT Authorization header on each request
+// Update baseURL dynamically on each request
 api.interceptors.request.use((config) => {
   config.baseURL = getApiBaseUrl();
-  const token = localStorage.getItem('auth_token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
   return config;
 });
-
-// ------------ AUTHENTICATION API CALLS ------------
-
-export const registerUser = async (fullname, email, password) => {
-  const res = await api.post('/register', { fullname, email, password });
-  return res.data;
-};
-
-export const loginUser = async (email, password) => {
-  const res = await api.post('/login', { email, password });
-  return res.data;
-};
-
-export const logoutUser = async () => {
-  try {
-    const res = await api.post('/logout');
-    return res.data;
-  } catch (err) {
-    return { success: true };
-  }
-};
-
-export const getCurrentUser = async () => {
-  const res = await api.get('/me');
-  return res.data;
-};
 
 // ------------ PREDICTION & ANALYTICS API CALLS ------------
 

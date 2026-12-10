@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { 
   Users, 
@@ -15,7 +14,6 @@ import { getPredictionHistory } from '../services/api';
 import { motion } from 'framer-motion';
 
 const Dashboard = () => {
-  const { user } = useAuth();
   const navigate = useNavigate();
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -73,7 +71,7 @@ const Dashboard = () => {
       >
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-            Welcome back, {user?.fullname || user?.email || 'Researcher'}
+            Clinical Assessment Dashboard
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Diabetes Risk Prediction System • {currentDate}

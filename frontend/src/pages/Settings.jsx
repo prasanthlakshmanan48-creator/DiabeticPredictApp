@@ -1,12 +1,8 @@
 import React from 'react';
-import { Settings as SettingsIcon, User, Database, Cpu, ShieldCheck } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
+import { Settings as SettingsIcon, Database, Cpu, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Settings = () => {
-  const { user } = useAuth();
-  const { darkMode, toggleDarkMode } = useTheme();
 
   const cardVariants = {
     hidden: { opacity: 0, y: 8 },
@@ -36,45 +32,16 @@ const Settings = () => {
           <span>System Settings & Project Details</span>
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          Account details, model parameters, and project configuration.
+          Model parameters, database storage, and project configuration.
         </p>
       </motion.div>
 
       {/* Staggered Grid Cards (Delay 0.08s per card) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
         
-        {/* Card 1: User Profile */}
+        {/* Card 1: ML Model Details */}
         <motion.div 
           custom={0}
-          initial="hidden"
-          animate="visible"
-          variants={cardVariants}
-          className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 space-y-3 shadow-sm"
-        >
-          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-700">
-            <User className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-            <span>Account Details</span>
-          </h2>
-
-          <div className="space-y-2 text-slate-700 dark:text-slate-300">
-            <div>
-              <span className="font-semibold text-slate-500">Full Name:</span> {user?.fullname || 'Student User'}
-            </div>
-            <div>
-              <span className="font-semibold text-slate-500">Email Address:</span> {user?.email || 'student@college.edu'}
-            </div>
-            <div>
-              <span className="font-semibold text-slate-500">Role / Designation:</span> {user?.role || 'Biomedical Researcher'}
-            </div>
-            <div>
-              <span className="font-semibold text-slate-500">Department:</span> {user?.department || 'Biomedical Engineering'}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Card 2: ML Model Details */}
-        <motion.div 
-          custom={1}
           initial="hidden"
           animate="visible"
           variants={cardVariants}
@@ -101,9 +68,9 @@ const Settings = () => {
           </div>
         </motion.div>
 
-        {/* Card 3: Database & Storage */}
+        {/* Card 2: Database & Storage */}
         <motion.div 
-          custom={2}
+          custom={1}
           initial="hidden"
           animate="visible"
           variants={cardVariants}
@@ -119,7 +86,7 @@ const Settings = () => {
               <span className="font-semibold text-slate-500">Database Engine:</span> SQLite (`database.db`)
             </div>
             <div>
-              <span className="font-semibold text-slate-500">Session Token:</span> JWT Authentication
+              <span className="font-semibold text-slate-500">Access Mode:</span> Open Clinical Access (No Login Required)
             </div>
             <div>
               <span className="font-semibold text-slate-500">Backend API:</span> Python Flask REST API
@@ -127,9 +94,9 @@ const Settings = () => {
           </div>
         </motion.div>
 
-        {/* Card 4: Project Info */}
+        {/* Card 3: Project Info */}
         <motion.div 
-          custom={3}
+          custom={2}
           initial="hidden"
           animate="visible"
           variants={cardVariants}
