@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { predictDiabetes } from '../services/api';
 import { 
@@ -52,6 +52,7 @@ const AnimatedProbability = ({ targetValue }) => {
 const Prediction = () => {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+  const resultRef = useRef(null);
   const navigate = useNavigate();
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm({
@@ -95,6 +96,9 @@ const Prediction = () => {
           formData: data
         });
         toast.success('Risk assessment calculated successfully.');
+        setTimeout(() => {
+          resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
       }
     } catch (err) {
       toast.error(err.message || 'Error processing prediction.');
@@ -444,6 +448,7 @@ const Prediction = () => {
       {/* Result Output Section Reveal Sequence */}
       {result && (
         <motion.div 
+          ref={resultRef}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}

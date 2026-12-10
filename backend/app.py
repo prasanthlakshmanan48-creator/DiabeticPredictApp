@@ -129,7 +129,7 @@ def generate_recommendations(prediction, probability, bmi, glucose, age):
         sleep = "Ensure 7 - 9 hours of uninterrupted restorative sleep per night."
         lifestyle = "Avoid tobacco, minimize alcohol intake, and maintain regular physical activity."
     elif risk_percentage < 65:
-        risk_level = "Medium Risk"
+        risk_level = "Moderate Risk"
         confidence = "Moderate Confidence"
         diet = "Implement a low glycemic index (GI) diet. Reduce simple carbs, sodas, and processed food. Increase soluble fiber intake."
         exercise = "Perform 30 minutes of daily physical activity combining aerobic workouts and light resistance exercises."
